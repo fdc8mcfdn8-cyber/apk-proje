@@ -1,0 +1,38 @@
+name: APK Derleyici
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Kodlari Indir
+      uses: actions/checkout@v4
+
+    - name: Klasoru Kontrol Et
+      run: |
+        pwd
+        ls -la
+
+    - name: Python Kur
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.10"
+
+    - name: Android Ortamini ve Buildozer Kur
+      run: |
+        pip install --upgrade pip
+        pip install buildozer cython
+
+    - name: APK Derle
+      run: |
+        buildozer -v android debug
+
+    - name: APK Dosyasini Kaydet
+      uses: actions/upload-artifact@v4
+      with:
+        name: hazir-apk
+        path: bin/*.apk
